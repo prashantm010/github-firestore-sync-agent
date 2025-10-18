@@ -7,6 +7,7 @@ import com.example.service.SyncService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
@@ -97,43 +98,7 @@ public class Main {
 
         // Fall back to interactive mode if no config or command line args
         logger.info("No repository found in config or command line, starting interactive mode");
-        return getRepositoriesInteractively();
-    }
-
-    private static List<String> getRepositoriesInteractively() {
-        System.out.println("\n=== GitHub-Firestore Sync Agent ===");
-        System.out.println("Enter repository names in format 'owner/repo' (one per line).");
-        System.out.println("Press Enter on empty line to start sync, or 'q' to quit.\n");
-
-        Scanner scanner = new Scanner(System.in);
-        List<String> repositories = new java.util.ArrayList<>();
-
-        while (true) {
-            System.out.print("Repository (owner/repo): ");
-            String input = scanner.nextLine().trim();
-
-            if (input.isEmpty()) {
-                break;
-            }
-
-            if (input.equalsIgnoreCase("q") || input.equalsIgnoreCase("quit")) {
-                System.out.println("Exiting...");
-                System.exit(0);
-            }
-
-            if (isValidRepositoryName(input)) {
-                repositories.add(input);
-                System.out.println("Added: " + input);
-            } else {
-                System.out.println("Invalid format. Please use 'owner/repo' format.");
-            }
-        }
-
-        return repositories;
-    }
-
-    private static boolean isValidRepositoryName(String repository) {
-        return repository.matches("^[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+$");
+        return new ArrayList<>();
     }
 
     private static void displayResults(List<SyncResult> results) {
